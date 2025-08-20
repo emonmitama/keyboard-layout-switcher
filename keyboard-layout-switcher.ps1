@@ -19,9 +19,12 @@ if (-NOT ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdent
     $scriptPath = $MyInvocation.MyCommand.Path
     
     # パラメータを保持して管理者権限で再実行
-    $arguments = ""
-    if ($Layout) {
-        $arguments = "-Layout $Layout"
+    $arguments = @()
+    if ($PSBoundParameters.ContainsKey('Layout')) {
+        $arguments += "-Layout", $Layout
+    }
+    if ($PSBoundParameters.ContainsKey('Action')) {
+        $arguments += "-Action", $Action
     }
     
     try {
